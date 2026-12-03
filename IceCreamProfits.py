@@ -55,9 +55,6 @@ class IceCreamProfitsWindow(QMainWindow):
         layout.addWidget(self.toolbar)
         layout.addWidget(self.canvas)
 
-        self.axes.spines['top'].set_visible(False)
-        self.axes.spines['right'].set_visible(False)
-
         self.plot_placeholder()
 
     def open_file_dialog(self):
@@ -99,6 +96,8 @@ class IceCreamProfitsWindow(QMainWindow):
         self.axes.plot([0, 1], [0, 1], linestyle="--")
         self.axes.set_title("Plot preview")
         self.canvas.draw()
+        self.axes.spines['top'].set_visible(False)
+        self.axes.spines['right'].set_visible(False)        
 
     def draw_final_graph_and_trendline(self):
         self.axes.clear()
