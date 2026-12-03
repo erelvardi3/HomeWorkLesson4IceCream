@@ -1,0 +1,58 @@
+QMainWindow {
+    background-color: #f4f6f8;
+}
+
+QWidget {
+    color: #263238;
+    font-family: "Segoe UI";
+    font-size: 14px;
+}
+
+QPushButton {
+    background-color: #1976d2;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    padding: 8px 16px;
+}
+
+QPushButton:hover {
+    background-color: #1565c0;
+}
+
+QPushButton:pressed {
+    background-color: #0d47a1;
+}
+
+QToolBar {
+    background-color: #e3f2fd;
+    border: 1px solid #90caf9;
+    border-radius: 5px;
+    padding: 5px;
+    spacing: 5px;
+}
+
+QToolBar QToolButton {
+    background-color: #ffffff;
+    border: 1px solid #90caf9;
+    border-radius: 4px;
+    color: #263238;
+    min-width: 54px;
+    min-height: 48px;
+    padding: 4px;
+}
+
+QToolBar QToolButton:hover {
+    background-color: #bbdefb;
+}
+
+QToolBar QToolButton:pressed {
+    background-color: #90caf9;
+}
+
+QToolTip {
+    background-color: #263238;
+    border: 1px solid #90caf9;
+    color: #ffffff;
+    padding: 5px;
+}
