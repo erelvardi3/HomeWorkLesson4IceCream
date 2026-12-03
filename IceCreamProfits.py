@@ -15,9 +15,10 @@ from PySide6.QtWidgets import (
 
 from About import About
 
+import numpy as np
 
 class IceCreamProfitsWindow(QMainWindow):
-    def __init__(self) -> None:
+    def __init__(self):
         super().__init__()
 
         self.temperature_data: list[float] = []
@@ -56,7 +57,7 @@ class IceCreamProfitsWindow(QMainWindow):
 
         self.plot_placeholder()
 
-    def open_file_dialog(self) -> None:
+    def open_file_dialog(self):
         file_path, _ = QFileDialog.getOpenFileName(
             self,
             "Open CSV file",
@@ -66,14 +67,29 @@ class IceCreamProfitsWindow(QMainWindow):
         if file_path:
             self.load_csv_file(file_path)
 
-    def show_about_window(self) -> None:
+    def show_about_window(self):
         self.about_window.show()
         self.about_window.raise_()
         self.about_window.activateWindow()
 
-    def load_csv_file(self, file_path: str) -> None:
-        # Load the CSV data into the lists and refresh the graph.
-        pass
+    def load_csv_file(self, file_path):
+        self.temperature_data.clear()
+        self.revenue_data.clear()
+
+        with open(file_path, 'r') as csv_file:
+            header = csv_file.readline().strip().split(',')
+            temp_index = header.index('Temperature')
+            revenue_index = header.index('Revenue')
+
+            for line in csv_file:
+                line = line.strip()
+                if not line:
+                    continue
+                parts = line.split(',')
+                self.temperature_data.append(float(parts[temp_index]))
+                self.revenue_data.append(float(parts[revenue_index]))
+
+        self.draw_final_graph_and_trendline()
 
     def plot_placeholder(self) -> None:
         self.axes.clear()
@@ -81,9 +97,27 @@ class IceCreamProfitsWindow(QMainWindow):
         self.axes.set_title("Plot preview")
         self.canvas.draw()
 
-    def draw_final_graph_and_trendline(self) -> None:
-        # Draw the data graph and its trendline.
-        pass
+    def draw_final_graph_and_trendline(self):
+     self.axes.clear()
+     self.axes.scatter(self.temperature_data, self.revenue_data, color='blue', label='Data Points')
+     self.axes.set_title('Ice Cream Revenue vs Temperature')
+     self.axes.set_xlabel('Temperature (°C)')
+     self.axes.set_ylabel('Revenue')
+     self.axes.legend()
+     self.axes.spines['top'].set_visible(False)
+     self.axes.spines['right'].set_visible(False)
+
+     slope, intercept = np.polyfit(self.temperature_data, self.revenue_data, 1)
+     x_min = min(self.temperature_data)
+     x_max = max(self.temperature_data)
+     trend_x = [x_min, x_max]
+     trend_y = [slope * x + intercept for x in trend_x]
+
+     sign = '+' if intercept >= 0 else '-'
+     equation_text = f"y = {slope:.2f}x {sign} {abs(intercept):.2f}"
+     self.axes.plot(trend_x, trend_y, color = 'red', label = equation_text)
+
+     self.canvas.draw()
 
 
 def main() -> None:
