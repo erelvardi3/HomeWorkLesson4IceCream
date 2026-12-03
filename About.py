@@ -30,6 +30,10 @@ class About(QWidget):
         self.linkedin.setGeometry(20, 450, 600, 30)
         self.linkedin.setOpenExternalLinks(True)
 
+        self.github_button = QLabel("GitHub: <a href =  'https://github.com/erelvardi3/HomeWorkLesson4IceCream'>GitHub Repository </a>", self)
+        self.github_button.setGeometry(20, 500, 600, 30)
+        self.github_button.setOpenExternalLinks(True)
+
         self.close_button = QPushButton ('Close', self)
         self.close_button.setGeometry(450, 550, 120, 30)
         self.close_button.clicked.connect(self.close)

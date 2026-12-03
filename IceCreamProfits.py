@@ -55,6 +55,9 @@ class IceCreamProfitsWindow(QMainWindow):
         layout.addWidget(self.toolbar)
         layout.addWidget(self.canvas)
 
+        self.axes.spines['top'].set_visible(False)
+        self.axes.spines['right'].set_visible(False)
+
         self.plot_placeholder()
 
     def open_file_dialog(self):
@@ -98,29 +101,29 @@ class IceCreamProfitsWindow(QMainWindow):
         self.canvas.draw()
 
     def draw_final_graph_and_trendline(self):
-     self.axes.clear()
-     self.axes.scatter(self.temperature_data, self.revenue_data, color='blue', label='Data Points')
-     self.axes.set_title('Ice Cream Revenue vs Temperature')
-     self.axes.set_xlabel('Temperature (°C)')
-     self.axes.set_ylabel('Revenue')
-     self.axes.legend()
-     self.axes.spines['top'].set_visible(False)
-     self.axes.spines['right'].set_visible(False)
+        self.axes.clear()
+        self.axes.scatter(self.temperature_data, self.revenue_data, color='blue', label='Data Points', s = 1)
+        self.axes.set_title('Ice Cream Revenue vs Temperature')
+        self.axes.set_xlabel('Temperature (°C)')
+        self.axes.set_ylabel('Revenue')
+        self.axes.spines['top'].set_visible(False)
+        self.axes.spines['right'].set_visible(False)
 
-     slope, intercept = np.polyfit(self.temperature_data, self.revenue_data, 1)
-     x_min = min(self.temperature_data)
-     x_max = max(self.temperature_data)
-     trend_x = [x_min, x_max]
-     trend_y = [slope * x + intercept for x in trend_x]
+        slope, intercept = np.polyfit(self.temperature_data, self.revenue_data, 1)
+        x_min = min(self.temperature_data)
+        x_max = max(self.temperature_data)
+        trend_x = [x_min, x_max]
+        trend_y = [slope * x + intercept for x in trend_x]
 
-     sign = '+' if intercept >= 0 else '-'
-     equation_text = f"y = {slope:.2f}x {sign} {abs(intercept):.2f}"
-     self.axes.plot(trend_x, trend_y, color = 'red', label = equation_text)
+        sign = '+' if intercept >= 0 else '-'
+        equation_text = f"y = {slope:.2f}x {sign} {abs(intercept):.2f}"
+        self.axes.plot(trend_x, trend_y, color = 'red', label = equation_text)
+        self.axes.legend()
 
-     self.canvas.draw()
+        self.canvas.draw()
 
 
-def main() -> None:
+def main():
     app = QApplication([])
     window = IceCreamProfitsWindow()
     window.show()
